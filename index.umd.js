@@ -164,6 +164,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   function LazyList(props) {
     var className = props.className,
       items = props.items,
+      bindScrollToBottomFunc = props.bindScrollToBottomFunc,
       _props$beginFromBotto = props.beginFromBottom,
       beginFromBottom = _props$beginFromBotto === void 0 ? true : _props$beginFromBotto;
     var _useLazyLoad = useLazyLoad({
@@ -179,6 +180,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     React.useEffect(function (_) {
       if (beginFromBottom) {
         scrollToBottom();
+      }
+      if (bindScrollToBottomFunc) {
+        bindScrollToBottomFunc(scrollToBottom);
       }
     }, []);
     return /*#__PURE__*/React.createElement("div", {

@@ -94,7 +94,7 @@ export function useLazyLoad({initCount=8, stepCount=3, initDataLength, rootMargi
   ]
 }
 export function LazyList(props) {
-  const {className, items, beginFromBottom=true}=props
+  const {className, items, bindScrollToBottomFunc, beginFromBottom=true}=props
   const [showCount, LazyLoadComponent]=useLazyLoad({
     initDataLength: items.length,
   })
@@ -107,6 +107,9 @@ export function LazyList(props) {
   React.useEffect(_=>{
     if(beginFromBottom) {
       scrollToBottom()
+    }
+    if(bindScrollToBottomFunc) {
+      bindScrollToBottomFunc(scrollToBottom)
     }
   }, [])
 
