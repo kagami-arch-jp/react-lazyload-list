@@ -1,0 +1,85 @@
+<script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style media="screen">
+body{
+  background: #eee;
+}
+.list{
+  width: 100%;
+}
+.items{
+  overflow: scroll;
+  width: 100%;
+  height: 500px;
+  background: #fff;
+}
+.block{
+  background: #ddd;
+  margin: 10px;
+  font-size: 120px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.demo{
+  display: flex;
+  width: 100%;
+}
+</style>
+<div id="app"></div>
+
+<script type="text/javascript" src="index.umd.js"></script>
+<script type="text/javascript">const {LazyList}=window.ReactUseLazyLoad</script>
+
+<script type="text/babel" data-type="module" data-presets="react">
+
+const heights=(()=>{
+  const ret=[]
+  for(let i=0; i<50; i++) {
+    ret.push(Math.floor(Math.random()*10+1)*100)
+  }
+  return ret
+})()
+
+function List({beginFromBottom}) {
+  const ref=React.useRef(null)
+  const [text, set_text]=React.useState('')
+  React.useEffect(()=>{
+    const mobserver = new MutationObserver(
+      function mutationCallback(mutationsList, observer) {
+        for (const mutation of mutationsList) {
+          if (mutation.addedNodes.length > 0 || mutation.removedNodes.length > 0) {
+            set_text(ref.current.children[1].innerText)
+          }
+        }
+      }
+    );
+    mobserver.observe(ref.current, {
+      childList: true,
+      subtree: true,
+    });
+    return ()=>{
+      mobserver.unobserve(ref.current)
+    }
+  }, [])
+  return <div className='list' ref={ref}>
+    <p>visible blocks: {text}</p>
+    <LazyList
+      beginFromBottom={beginFromBottom}
+      items={heights.map((h, i)=><div className='block' style={{height: h}}>{i}</div>)}
+      className='items'
+    />
+  </div>
+}
+
+function App() {
+  return <div className='demo'>
+    <List beginFromBottom={true} />
+    <List beginFromBottom={false} />
+  </div>
+}
+ReactDOM.render(<App />, document.querySelector('#app'))
+</script>

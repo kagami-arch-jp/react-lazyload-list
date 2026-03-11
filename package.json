@@ -1,0 +1,36 @@
+{
+  "name": "react-lazyload-list",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "license": "MIT",
+  "description": "A React component for lazy‑loading long lists using IntersectionObserver and MutationObserver, supporting automatic bottom scrolling and optional wrapper preservation.",
+  "keywords": [
+    "react",
+    "lazy-load",
+    "infinite-scroll",
+    "list",
+    "intersection-observer",
+    "mutation-observer",
+    "performance",
+    "react-hooks"
+  ],
+  "author": "kagami-arch-jp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kagami-arch-jp/react-lazyload-list.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kagami-arch-jp/react-lazyload-list/issues"
+  },
+  "homepage": "https://github.com/kagami-arch-jp/react-lazyload-list",
+  "dependencies": {},
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/plugin-proposal-object-rest-spread": "^7.20.7",
+    "@babel/preset-env": "^7.29.0",
+    "@babel/preset-react": "^7.28.5"
+  }
+}
